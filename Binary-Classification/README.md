@@ -4,6 +4,13 @@ An academic machine learning project exploring binary classification,
 statistical learning, model comparison, and performance evaluation
 across balanced, imbalanced, and fraud detection datasets.
 
+## Download Project
+
+[Download Complete Project (ZIP)](https://github.com/oferavioz/Machine-Learning-and-Data-Science/releases/download/binary-classification-v1.0/Binary-Classification.zip)
+
+Includes the Jupyter Notebook, all datasets, and project documentation.
+No Git LFS installation is required.
+
 ## Classification Models
 
 - Logistic Regression
