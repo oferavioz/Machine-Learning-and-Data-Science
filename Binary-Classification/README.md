@@ -11,6 +11,13 @@ across balanced, imbalanced, and fraud detection datasets.
 Includes the Jupyter Notebook, all datasets, and project documentation.
 No Git LFS installation is required.
 
+## Project Presentation
+
+[Beyond Accuracy – Evaluation of Binary Classifiers](./Binary_Classification_Presentation.pdf)
+
+A presentation highlighting model comparison, class imbalance,
+performance metrics, decision thresholds, and misclassification costs.
+
 ## Classification Models
 
 - Logistic Regression
