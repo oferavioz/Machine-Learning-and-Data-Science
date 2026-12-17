@@ -2,76 +2,146 @@
 
 ## Project Overview
 
-An academic Exploratory Data Analysis (EDA) project
-focused on understanding hotel booking cancellation
-patterns using a dataset of 119,390 records and
-32 variables.
+An exploratory data analysis project investigating
+hotel booking behavior and the factors associated
+with booking cancellations.
 
-The project explores potential factors associated with
-booking cancellations through data-driven questions,
-hypothesis exploration, statistical analysis,
-visualization, and feature engineering.
+The objective was to explore relationships between
+booking characteristics, customer behavior, and
+cancellation patterns, while evaluating data quality
+and identifying potential features for future
+predictive modeling.
 
-## Main Topics
+## Dataset Overview
 
-- Dataset exploration and descriptive statistics
-- Data quality assessment and missing value handling
-- Outlier and duplicate record analysis
-- Univariate, bivariate, and multivariate analysis
-- Correlation analysis
-- Exploration of hypotheses and relationships
-- Feature engineering
-- Categorical variable encoding considerations
-- Business insights and analytical conclusions
+| Metric | Value |
+|---|---:|
+| Original booking records | 119,390 |
+| Original features | 32 |
+| Overall cancellation rate | 37.04% |
+| Records after data cleaning | 119,205 |
+| Engineered features | 4 |
 
-## Feature Engineering
+## 1. Data Quality & Cleaning
 
-Four new features were created and explored:
+The dataset was examined for missing values,
+inconsistent records, outliers, and duplicates.
 
-- Customer History Profile
-- Relative Lead Time by Market Segment
-- Family Composition
-- Estimated Stay Cost
+One important analytical decision involved
+31,994 identical records.
 
-One-hot encoding was demonstrated on selected
-categorical variables, alongside a discussion of
-its advantages, limitations, and suitability for
-different machine learning models.
+| Metric | Before Removing Duplicates | After Removing Duplicates |
+|---|---:|---:|
+| Booking records | 119,390 | 87,396 |
+| Cancellation rate | 37.04% | 27.49% |
 
-## Key Findings
+Since the dataset does not contain a unique booking
+identifier, identical records were not necessarily
+erroneous duplicates. They were retained to avoid
+potentially removing valid booking information.
 
-- Removing identical records reduced the observed
-  cancellation rate from 37.04% to 27.49%.
-  These records were retained due to the absence
-  of a unique booking identifier.
+Following data cleaning, 119,205 records remained,
+with no missing values.
 
-- Cancellation rates varied across market segments
-  and deposit types.
+## 2. Research Questions & Findings
 
-- Bookings without special requests had a higher
-  cancellation rate than bookings with requests
-  (47.77% vs. 21.75%).
+### Does deposit policy help explain differences
+### in cancellation rates across market segments?
 
-- Bookings made more than 90 days above their
-  market segment's median lead time were associated
-  with higher cancellation rates.
+| Market Segment | All Bookings | No Deposit |
+|---|---:|---:|
+| Groups | 61.11% | 28.33% |
+| Offline TA/TO | 34.33% | 17.20% |
+| Online TA | 36.76% | 36.68% |
 
-- Previous booking and cancellation history
-  revealed distinct customer behavior patterns.
+The differences suggest that deposit policy may
+partly explain cancellation patterns across
+market segments.
+
+### Are special requests associated with
+### booking cancellations?
+
+| Special Requests | Cancellation Rate |
+|---|---:|
+| No special requests | 47.77% |
+| At least one special request | 21.75% |
+
+Bookings with special requests were associated
+with substantially lower cancellation rates,
+potentially reflecting stronger customer commitment.
+
+### Is previous cancellation history associated
+### with current booking cancellations?
+
+| Previous Cancellations | Cancellation Rate |
+|---|---:|
+| None | 33.94% |
+| At least one | 91.68% |
+
+Previous cancellation history revealed a strong
+association with current booking cancellations.
+
+### Is booking lead time correlated with room price?
+
+Pearson correlation between lead time and
+Average Daily Rate (ADR):
+
+| Analysis | Correlation |
+|---|---:|
+| Original data | -0.0651 |
+| After excluding the extreme ADR value | -0.0677 |
+
+Both results indicate a very weak negative
+linear relationship.
+
+## 3. Feature Engineering
+
+Four new features were created and explored
+to better represent booking characteristics.
+
+| Feature | Description |
+|---|---|
+| Customer History Profile | Combines previous canceled and non-canceled bookings |
+| Relative Lead Time | Compares lead time with the market segment's median |
+| Family Composition | Categorizes bookings by guest composition |
+| Estimated Stay Cost | Estimates booking cost using ADR and number of nights |
+
+### Example: Relative Lead Time
+
+| Booking Lead Time | Cancellation Rate |
+|---|---:|
+| At or below segment median | 28.47% |
+| More than 90 days above segment median | 54.42% |
+
+This feature provides additional context by
+accounting for differences in typical booking
+behavior across market segments.
+
+One-hot encoding was also demonstrated on selected
+categorical variables, with consideration of
+its advantages and limitations.
+
+## 4. Conclusions
+
+The analysis highlighted several factors associated
+with hotel booking cancellations:
+
+- Deposit policies and market segments
+- Customer booking history
+- Special requests
+- Relative booking lead time
+
+These findings may support future feature
+selection and predictive modeling.
+
+The project focuses on exploratory analysis
+rather than model training or causal inference.
 
 ## Technologies
 
 Python | Pandas | Matplotlib | Jupyter Notebook
 
-## Project Scope
-
-This project focuses on exploratory data analysis,
-data preparation, and identifying potential
-predictors of booking cancellations.
-
-No predictive machine learning model was trained.
-
 ## Author
 
-Ofer Avioz | Computer Engineering Student
-Ruppin Academic Center
+Ofer Avioz
+B.Sc. Computer Engineering | Ruppin Academic Center
