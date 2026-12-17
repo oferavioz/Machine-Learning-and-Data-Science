@@ -141,6 +141,13 @@ rather than model training or causal inference.
 
 Python | Pandas | Matplotlib | Jupyter Notebook
 
+## Download Complete Project
+
+The complete project includes the Jupyter Notebook,
+dataset, and project presentation.
+
+[Download Project (ZIP)](https://github.com/oferavioz/Machine-Learning-and-Data-Science/releases/download/hotel-bookings-eda-v1.0/Hotel_Bookings_EDA.zip)
+
 ## Author
 
 Ofer Avioz
