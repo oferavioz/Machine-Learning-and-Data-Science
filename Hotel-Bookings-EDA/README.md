@@ -80,7 +80,7 @@ The cleaned dataset contains no missing values.
 
 ## Project Presentation
 
-[View Project Presentation (PDF)](./Hotel_Bookings_EDA_Presentation.pdf)
+[View Project Presentation (PDF)](./Exploratory_Data_Analysis_Presentation.pdf)
 
 ## Technologies
 
