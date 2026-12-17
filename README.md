@@ -18,6 +18,16 @@ at Ruppin Academic Center.
 - Model comparison and performance evaluation
 - Decision boundaries and threshold analysis
 
+### [Hotel Bookings – Exploratory Data Analysis](./Hotel-Bookings-EDA)
+
+- Exploratory Data Analysis (EDA) of 119,390 hotel booking records
+- Data cleaning and quality assessment
+- Missing values, duplicate records, and outlier analysis
+- Univariate, bivariate, and multivariate analysis
+- Feature engineering and one-hot encoding
+- Statistical analysis and data visualization
+- Booking cancellation patterns and business insights
+
 ## Technologies
 
 Python | NumPy | Pandas | Matplotlib | Scikit-learn |
